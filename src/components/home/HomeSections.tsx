@@ -21,6 +21,10 @@ import {
   Zap,
   Cog,
   Sparkles,
+  Clock,
+  ShieldCheck,
+  Award,
+  Layers,
 } from "lucide-react";
 import { JOBS } from "@/data/jobs";
 import { Reveal } from "@/components/ui/MotionWrapper";
@@ -31,6 +35,10 @@ const STATS = [
   { label: "Successful Placements", value: "1,200+", icon: Users },
   { label: "Trusted Employers", value: "50+", icon: Building2 },
   { label: "European Countries", value: "10+", icon: Globe2 },
+  { label: "Avg. Recruiter Review", value: "48h", icon: Clock },
+  { label: "Free for Candidates", value: "100%", icon: Award },
+  { label: "Specialized Trades", value: "5 Core", icon: Layers },
+  { label: "Privacy-First Standard", value: "GDPR", icon: ShieldCheck },
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -293,36 +301,44 @@ export function HomeSections() {
           </div>
         </div>
 
-        {/* 2. PROFESSIONAL STATISTICS STRIP */}
-        <div className="relative border-t border-white/10 bg-[#051616]/90 backdrop-blur-md">
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-              {STATS.map((stat, idx) => {
+        {/* 2. PREMIUM ANIMATED STATISTICS MARQUEE STRIP */}
+        <div className="relative overflow-hidden border-t border-[#C3F53C]/20 bg-[#051616]/90 py-5 backdrop-blur-md">
+          {/* Edge fade masks */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#051616] to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#051616] to-transparent" />
+
+          <div className="flex w-max">
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                duration: 34,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex shrink-0 items-center gap-4 pr-4"
+            >
+              {[...STATS, ...STATS].map((stat, idx) => {
                 const Icon = stat.icon;
                 return (
-                  <motion.div
-                    key={stat.label}
-                    initial={{ opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.28 + idx * 0.06 }}
-                    whileHover={{ y: -3 }}
-                    className="group flex cursor-default items-center gap-4 rounded-2xl border border-transparent p-3 transition-all duration-200 hover:border-[#C3F53C]/25 hover:bg-white/[0.04]"
+                  <div
+                    key={`${stat.label}-${idx}`}
+                    className="group flex shrink-0 cursor-default items-center gap-3.5 rounded-2xl border border-white/10 bg-[#092222]/85 px-5 py-3 shadow-md backdrop-blur-md transition-all duration-300 hover:border-[#C3F53C]/50 hover:bg-[#0C2B2B] hover:shadow-[0_0_24px_rgba(195,245,60,0.18)]"
                   >
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#C3F53C]/25 bg-[#0C2B2B] text-[#C3F53C] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#C3F53C] group-hover:text-[#071D1D]">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C3F53C]/35 bg-[#071D1D] text-[#C3F53C] shadow-[0_0_12px_rgba(195,245,60,0.12)] transition-all duration-300 group-hover:scale-110 group-hover:bg-[#C3F53C] group-hover:text-[#071D1D]">
                       <Icon className="h-5 w-5" />
                     </div>
-                    <div>
-                      <div className="text-xl font-extrabold tracking-tight text-white transition-colors group-hover:text-[#C3F53C] sm:text-2xl">
+                    <div className="whitespace-nowrap">
+                      <div className="font-mono text-xl font-extrabold tracking-tight text-white transition-colors group-hover:text-[#C3F53C]">
                         {stat.value}
                       </div>
-                      <div className="text-xs font-medium text-teal-100/70 transition-colors group-hover:text-white">
+                      <div className="text-[11px] font-medium text-teal-100/75 transition-colors group-hover:text-white">
                         {stat.label}
                       </div>
                     </div>
-                  </motion.div>
+                  </div>
                 );
               })}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

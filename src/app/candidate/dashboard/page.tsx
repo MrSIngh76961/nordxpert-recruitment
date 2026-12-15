@@ -307,7 +307,7 @@ export default function CandidateDashboardPage() {
             </div>
           </div>
 
-          {/* Saved Jobs Tab View */}
+          {/* Tab-Specific Views */}
           {activeTab === "saved" ? (
             <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between">
@@ -347,12 +347,68 @@ export default function CandidateDashboardPage() {
                 ))}
               </div>
             </div>
+          ) : activeTab === "support" ? (
+            <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <h2 className="flex items-center gap-2 text-lg font-bold text-[#071D1D]">
+                  <Headphones className="h-5 w-5 text-[#0C3B3B]" />
+                  Help &amp; Candidate Support
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("dashboard")}
+                  className="text-xs font-bold text-[#0C3B3B] hover:underline"
+                >
+                  Back to Dashboard Overview
+                </button>
+              </div>
+              <div className="mt-5 grid gap-5 md:grid-cols-2">
+                <div className="rounded-xl border border-slate-200 bg-[#F4F6F5] p-5">
+                  <h3 className="text-sm font-bold text-[#071D1D]">
+                    Need assistance with an application?
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Reach our European candidate desk Monday–Friday (08:30–17:30 CET) at{" "}
+                    <strong className="text-[#071D1D]">recruitment@nordxpert.eu</strong> or{" "}
+                    <strong className="text-[#071D1D]">+31 (0) 10 808 0420</strong>.
+                  </p>
+                  <Link
+                    href="/contact"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#071D1D] px-4 py-2 text-xs font-bold text-[#C3F53C]"
+                  >
+                    Contact Recruitment Team <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+                <div className="rounded-xl border border-slate-200 bg-[#F4F6F5] p-5">
+                  <h3 className="text-sm font-bold text-[#071D1D]">
+                    Frequently Asked Questions
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    Learn how AI-assisted screening works, how to update your CV, and how GDPR protects your data.
+                  </p>
+                  <Link
+                    href="/faq"
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-[#071D1D]"
+                  >
+                    Visit FAQ Page <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           ) : (
-            /* Main 2-Column Dashboard Grid */
+            /* Main 2-Column Dashboard Grid (focused or full overview depending on activeTab) */
             <div className="mt-7 grid gap-6 xl:grid-cols-12">
               {/* LEFT WIDGETS COLUMN */}
-              <div className="space-y-5 xl:col-span-4">
+              {activeTab !== "applications" && (
+                <div
+                  className={`space-y-5 ${
+                    activeTab === "dashboard"
+                      ? "xl:col-span-4"
+                      : "xl:col-span-12"
+                  }`}
+                >
                 {/* 4. Profile Completion Progress (Circular Gauge) */}
+                {(activeTab === "dashboard" || activeTab === "profile") && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <h2 className="flex items-center gap-2 text-sm font-bold text-[#071D1D]">
                     <Calendar className="h-4 w-4 text-[#0C3B3B]" />
@@ -404,8 +460,10 @@ export default function CandidateDashboardPage() {
                     </div>
                   </div>
                 </div>
+                )}
 
                 {/* 5. Availability Status */}
+                {(activeTab === "dashboard" || activeTab === "availability") && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <h2 className="flex items-center gap-2 text-sm font-bold text-[#071D1D]">
                     <Calendar className="h-4 w-4 text-[#0C3B3B]" />
@@ -440,8 +498,10 @@ export default function CandidateDashboardPage() {
                     </select>
                   </div>
                 </div>
+                )}
 
                 {/* 6. Personal Information */}
+                {(activeTab === "dashboard" || activeTab === "profile") && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <h2 className="flex items-center gap-2 text-sm font-bold text-[#071D1D]">
@@ -515,8 +575,10 @@ export default function CandidateDashboardPage() {
                     </dl>
                   )}
                 </div>
+                )}
 
                 {/* Skills & Certifications */}
+                {(activeTab === "dashboard" || activeTab === "certifications") && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div className="flex items-center justify-between">
                     <h2 className="flex items-center gap-2 text-sm font-bold text-[#071D1D]">
@@ -550,8 +612,10 @@ export default function CandidateDashboardPage() {
                     </ul>
                   </div>
                 </div>
+                )}
 
                 {/* 7. Uploaded CV & Document Management */}
+                {(activeTab === "dashboard" || activeTab === "documents") && (
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <h2 className="flex items-center gap-2 text-sm font-bold text-[#071D1D]">
                     <FileText className="h-4 w-4 text-[#0C3B3B]" />
@@ -588,10 +652,19 @@ export default function CandidateDashboardPage() {
                     </p>
                   )}
                 </div>
+                )}
               </div>
+              )}
 
               {/* RIGHT APPLICATIONS COLUMN */}
-              <div className="space-y-5 xl:col-span-8">
+              {(activeTab === "dashboard" || activeTab === "applications") && (
+              <div
+                className={`space-y-5 ${
+                  activeTab === "applications"
+                    ? "xl:col-span-12"
+                    : "xl:col-span-8"
+                }`}
+              >
                 <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                     <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#071D1D]">
@@ -731,6 +804,7 @@ export default function CandidateDashboardPage() {
                   </div>
                 </div>
               </div>
+              )}
             </div>
           )}
         </div>

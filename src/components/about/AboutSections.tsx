@@ -244,7 +244,16 @@ export function AboutSections() {
 
       {/* 4. OUR CORE VALUES */}
       <section className="relative overflow-hidden bg-[#071D1D] py-16 text-white sm:py-24">
-        <div className="bg-industrial-grid absolute inset-0 opacity-70" />
+        <div className="pointer-events-none absolute inset-0">
+          <Image
+            src="/images/Twilight Reflections at the Oil Refinery-1.png"
+            alt="European industrial refinery at twilight"
+            fill
+            className="object-cover opacity-40"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#071D1D]/85 via-[#071D1D]/70 to-[#071D1D]/90" />
+          <div className="bg-industrial-grid absolute inset-0 opacity-50" />
+        </div>
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex items-center gap-3">

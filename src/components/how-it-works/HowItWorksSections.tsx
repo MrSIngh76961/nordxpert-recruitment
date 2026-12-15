@@ -19,6 +19,11 @@ import {
   Plus,
   Minus,
   Mail,
+  Clock,
+  Lock,
+  CheckCircle2,
+  Award,
+  Zap,
 } from "lucide-react";
 import { Reveal } from "@/components/ui/MotionWrapper";
 
@@ -42,6 +47,31 @@ const TRUST_HIGHLIGHTS = [
     title: "European Opportunities",
     desc: "With trusted industrial employers",
     icon: Globe2,
+  },
+  {
+    title: "100% Free to Apply",
+    desc: "Zero fees for candidates",
+    icon: CheckCircle2,
+  },
+  {
+    title: "Human-Led Review",
+    desc: "Specialists make final decisions",
+    icon: Award,
+  },
+  {
+    title: "48h Screening",
+    desc: "Fast response on every profile",
+    icon: Clock,
+  },
+  {
+    title: "GDPR Privacy-First",
+    desc: "CV shared only with consent",
+    icon: Lock,
+  },
+  {
+    title: "No Account Required",
+    desc: "Apply directly in 5 minutes",
+    icon: Zap,
   },
 ];
 
@@ -211,39 +241,7 @@ export function HowItWorksSections() {
         </div>
       </section>
 
-      {/* 2. TRUST HIGHLIGHTS STRIP */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid divide-y divide-slate-200 sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-            {TRUST_HIGHLIGHTS.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <motion.div
-                  key={item.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  whileHover={{ y: -2 }}
-                  className="group flex cursor-default items-center gap-3.5 px-5 py-5 transition-colors hover:bg-slate-50"
-                >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-[#F4F6F5] text-[#071D1D] transition-all duration-300 group-hover:scale-110 group-hover:border-[#071D1D] group-hover:bg-[#071D1D] group-hover:text-[#C3F53C]">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-[#071D1D]">
-                      {item.title}
-                    </div>
-                    <div className="text-xs text-slate-500">{item.desc}</div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FIVE-STEP RECRUITMENT JOURNEY + 4. IMAGE-BASED PROCESS CARDS */}
+      {/* 2. FIVE-STEP RECRUITMENT JOURNEY + 4. IMAGE-BASED PROCESS CARDS */}
       <section id="recruitment-process" className="bg-[#F4F6F5] py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <Reveal>
@@ -437,6 +435,45 @@ export function HowItWorksSections() {
               })}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* TRUST HIGHLIGHTS MARQUEE STRIP (Right-to-Left between GOOD TO KNOW & CTA) */}
+      <section className="relative overflow-hidden border-y border-slate-200 bg-white py-5">
+        {/* Subtle edge fade masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent" />
+
+        <div className="flex w-max">
+          <motion.div
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{
+              duration: 36,
+              repeat: Infinity,
+              ease: "linear",
+            }}
+            className="flex shrink-0 items-center"
+          >
+            {[...TRUST_HIGHLIGHTS, ...TRUST_HIGHLIGHTS].map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={`${item.title}-${idx}`}
+                  className="group flex shrink-0 cursor-default items-center gap-3.5 border-r border-slate-200 px-7 py-2 transition-colors hover:bg-slate-50"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-[#F4F6F5] text-[#071D1D] transition-all duration-300 group-hover:scale-110 group-hover:border-[#071D1D] group-hover:bg-[#071D1D] group-hover:text-[#C3F53C]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="whitespace-nowrap">
+                    <div className="text-sm font-bold text-[#071D1D]">
+                      {item.title}
+                    </div>
+                    <div className="text-xs text-slate-500">{item.desc}</div>
+                  </div>
+                </div>
+              );
+            })}
+          </motion.div>
         </div>
       </section>
 
